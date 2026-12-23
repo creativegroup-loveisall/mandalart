@@ -166,6 +166,65 @@ a:focus-visible {
   background: url('./assets/art/tab-line.svg') center / 100% 100%;
 }
 
+/* Sits at the right edge of the page, level with the tabs. */
+.music {
+  position: absolute;
+  right: calc(var(--u) * -585);
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 32);
+  font-size: calc(var(--u) * 14.5);
+  color: var(--soft);
+  white-space: nowrap;
+}
+.music:hover,
+.music[aria-pressed='true'] {
+  color: var(--ink);
+}
+.music__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 2.5);
+  height: calc(var(--u) * 13);
+}
+.music__bars i {
+  width: calc(var(--u) * 2.5);
+  height: 100%;
+  background: currentcolor;
+  transform: scaleY(0.45);
+  transform-origin: bottom;
+}
+.music__bars i:nth-child(2) {
+  transform: none;
+}
+.music__bars i:nth-child(3) {
+  transform: scaleY(0.7);
+}
+.music[aria-pressed='true'] i {
+  background: var(--red);
+  animation: music-bar 1.6s steps(1) infinite;
+}
+.music[aria-pressed='true'] i:nth-child(2) {
+  animation-delay: -1s;
+}
+.music[aria-pressed='true'] i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes music-bar {
+  0% { transform: scaleY(0.4); }
+  25% { transform: scaleY(0.9); }
+  50% { transform: scaleY(0.6); }
+  75% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music[aria-pressed='true'] i {
+    animation: none;
+    transform: scaleY(0.8);
+  }
+}
+
 /* ---------- title and guide ---------- */
 
 .intro__title {
@@ -753,6 +812,19 @@ dialog:has(.formats) {
   .head {
     --u: min(100vw / 430, 1.4px);
     --w: 400;
+  }
+  .tabs {
+    margin-left: auto;
+  }
+  /* No room for the words here: the bars alone, still a comfortable size to tap. */
+  .music {
+    position: static;
+    justify-content: center;
+    width: calc(var(--u) * 36);
+    margin: 0 calc(var(--u) * -8) 0 calc(var(--u) * 10);
+  }
+  .music__label {
+    display: none;
   }
   .intro,
   .side {

@@ -9,6 +9,7 @@ import titleArt from './assets/art/title.svg'
 import { Board } from './components/Board'
 import { Dialog } from './components/Dialog'
 import { Progress } from './components/Progress'
+import { MusicButton } from './components/MusicButton'
 import { SaveDialog } from './components/SaveDialog'
 import { LOVE, TOTAL, emptyMandalart, filledCount, goalName, type Mandalart } from './mandalart/model'
 import { readFromHash, shareUrl } from './mandalart/share'
@@ -87,6 +88,7 @@ export default function App() {
             </button>
           </nav>
         )}
+        <MusicButton />
       </header>
 
       <section className="part intro">
