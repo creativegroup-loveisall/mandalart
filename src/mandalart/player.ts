@@ -3,8 +3,8 @@
  * after that only the part between the loop points repeats. Both belong to music.mp3,
  * so a new track needs new numbers here (in seconds).
  */
-const LOOP_START = 3
-const LOOP_END = 60.616508
+const LOOP_START = 2.5
+const LOOP_END = 32.5
 const VOLUME = 0.42
 const FADE_IN = 1.2
 const FADE_OUT = 0.4
