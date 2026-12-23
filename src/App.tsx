@@ -12,19 +12,18 @@ import { Progress } from './components/Progress'
 import { MusicButton } from './components/MusicButton'
 import { SaveDialog } from './components/SaveDialog'
 import { LOVE, TOTAL, emptyMandalart, filledCount, goalName, type Mandalart } from './mandalart/model'
-import { readFromHash, shareUrl } from './mandalart/share'
+import { readFromHash } from './mandalart/share'
 import { load, save } from './mandalart/storage'
 import { josa, petName, slogan, summarize } from './mandalart/summary'
 
 type View = 'write' | 'summary'
-type Popup = { kind: 'clear' } | { kind: 'import' } | { kind: 'link'; url: string } | { kind: 'image' }
+type Popup = { kind: 'clear' } | { kind: 'import' } | { kind: 'image' }
 
 export default function App() {
   const [mine, setMine] = useState<Mandalart>(load)
   const [shared, setShared] = useState<Mandalart | null>(() => readFromHash())
   const [view, setView] = useState<View>('write')
   const [popup, setPopup] = useState<Popup | null>(null)
-  const [toast, setToast] = useState('')
 
   const data = shared ?? mine
   const filled = filledCount(data)
@@ -41,24 +40,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  useEffect(() => {
-    if (!toast) return
-    const t = setTimeout(() => setToast(''), 2400)
-    return () => clearTimeout(t)
-  }, [toast])
-
   const update = useCallback((fn: (m: Mandalart) => Mandalart) => setMine(fn), [])
   const close = () => setPopup(null)
-
-  const copyLink = async () => {
-    const url = shareUrl(data)
-    try {
-      await navigator.clipboard.writeText(url)
-      setToast('공유 링크를 복사했어요')
-    } catch {
-      setPopup({ kind: 'link', url })
-    }
-  }
 
   const leaveShared = () => {
     history.replaceState(null, '', window.location.pathname + window.location.search)
@@ -192,14 +175,12 @@ export default function App() {
               >
                 이 내용 가져오기
               </button>
-            ) : showSummary ? (
-              <button type="button" className="link" onClick={copyLink}>
-                공유 링크 복사
-              </button>
             ) : (
-              <button type="button" className="link" onClick={() => setPopup({ kind: 'clear' })}>
-                전체 지우기
-              </button>
+              !showSummary && (
+                <button type="button" className="link" onClick={() => setPopup({ kind: 'clear' })}>
+                  전체 지우기
+                </button>
+              )
             )}
           </div>
         </div>
@@ -240,21 +221,7 @@ export default function App() {
           </div>
         </Dialog>
       )}
-      {popup?.kind === 'link' && (
-        <Dialog label="공유 링크" onClose={close}>
-          <h2>아래 링크를 복사해 주세요</h2>
-          <input className="dialog__link" readOnly value={popup.url} onFocus={(e) => e.target.select()} aria-label="공유 링크" />
-          <div className="dialog__row">
-            <button type="button" className="button" onClick={close}>
-              닫기
-            </button>
-          </div>
-        </Dialog>
-      )}
       {popup?.kind === 'image' && <SaveDialog data={data} onClose={close} />}
-      <div className="toast" role="status">
-        {toast && <span>{toast}</span>}
-      </div>
     </main>
   )
 }

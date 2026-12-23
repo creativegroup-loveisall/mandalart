@@ -685,7 +685,7 @@ textarea.cell__text {
   cursor: progress;
 }
 
-/* ---------- dialog and toast (real pixels, readable at any scale) ---------- */
+/* ---------- dialog (real pixels, readable at any scale) ---------- */
 
 dialog {
   --u: 1px;
@@ -754,14 +754,6 @@ dialog:has(.formats) {
   opacity: 0.5;
   pointer-events: none;
 }
-.dialog__link {
-  width: 100%;
-  margin-top: 10px;
-  padding: 10px;
-  border: 1px solid var(--ink);
-  background: #fff;
-  font: 16px/1.4 inherit;
-}
 .dialog__row {
   display: flex;
   justify-content: center;
@@ -773,20 +765,6 @@ dialog:has(.formats) {
   width: 170px;
   height: 50px;
   font-size: 16px;
-}
-.toast {
-  position: fixed;
-  z-index: 3;
-  inset: auto 0 32px;
-  display: grid;
-  justify-items: center;
-  pointer-events: none;
-}
-.toast span {
-  padding: 11px 22px;
-  background: var(--ink);
-  color: var(--cream);
-  font-size: 15px;
 }
 
 /* ---------- portrait and phones: the same parts, stacked ---------- */
