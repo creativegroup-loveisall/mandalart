@@ -1,9 +1,10 @@
 /**
- * Plays one track in a gapless loop. The mp3 has half a second of spare sound at
- * both ends, because mp3 encoding pads the edges, so only the part between is repeated.
+ * Plays one track in a gapless loop. The first time round starts at the very beginning;
+ * after that only the part between the loop points repeats. Both belong to music.mp3,
+ * so a new track needs new numbers here (in seconds).
  */
-const LOOP_START = 0.5
-const LOOP_END = 28.762222
+const LOOP_START = 3
+const LOOP_END = 60.616508
 const VOLUME = 0.42
 const FADE_IN = 1.2
 const FADE_OUT = 0.4
@@ -55,7 +56,7 @@ export class Player {
     source.loopStart = LOOP_START
     source.loopEnd = LOOP_END
     source.connect(this.gain)
-    source.start(0, LOOP_START)
+    source.start()
   }
 
   private fade(to: number, seconds: number) {
