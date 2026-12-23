@@ -3,13 +3,12 @@
  *
  * The board is a 9x9 grid made of 9 blocks of 3x3 cells.
  * - Block 4 (the middle block) holds the goal in its center (사랑 to begin with)
- *   and the 8 areas around it.
+ *   and the 8 areas around it, empty to begin with.
  * - Each outer block mirrors one area in its center and holds
  *   8 routines around it.
  */
 export const CENTER = 4
 export const LOVE = '사랑'
-export const DEFAULT_AREAS = ['일', '건강', '사람', '식탁', '배움', '나 자신', '돈', '나눔']
 /** Goal and area names. */
 export const MAX_AREA = 6
 export const MAX_ACTION = 20
@@ -33,7 +32,7 @@ export function ringPosition(index: number): number {
 export function emptyMandalart(): Mandalart {
   return {
     goal: LOVE,
-    subGoals: [...DEFAULT_AREAS],
+    subGoals: Array<string>(8).fill(''),
     actions: Array.from({ length: 8 }, () => Array<string>(8).fill('')),
   }
 }
@@ -79,10 +78,11 @@ export function goalName(m: Mandalart): string {
   return m.goal.trim() || LOVE
 }
 
-/** The next empty routine after `ref` in its block, wrapping around. */
+/** The next empty routine (or area name, in the middle block) after `ref`, wrapping around. */
 export function nextEmpty(m: Mandalart, ref: CellRef): CellRef | null {
-  if (cellKind(ref) !== 'action') return null
-  const row = m.actions[ringIndex(ref.block)]
+  const kind = cellKind(ref)
+  if (kind !== 'action' && kind !== 'subgoal') return null
+  const row = kind === 'subgoal' ? m.subGoals : m.actions[ringIndex(ref.block)]
   const from = ringIndex(ref.cell)
   for (let step = 1; step < 8; step++) {
     const i = (from + step) % 8

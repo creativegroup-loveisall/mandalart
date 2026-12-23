@@ -41,9 +41,10 @@ export function Board({ data, readOnly, onChange }: Props) {
     if (!selected) return
     const next = nextEmpty(data, selected)
     const isName = selected.block === 4 || selected.cell === 4
-    if (isName || !getCell(data, selected).trim()) {
+    const empty = !getCell(data, selected).trim()
+    if (isName || empty) {
       edit(selected, word)
-      focusCell(isName ? selected : (next ?? selected))
+      focusCell((empty && next) || selected)
     } else if (next) {
       edit(next, word)
       focusCell(next)

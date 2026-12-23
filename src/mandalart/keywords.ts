@@ -14,7 +14,7 @@ export const AREA_WORDS: Record<string, string[]> = {
 export const GOAL_WORDS = ['사랑', '행복', '건강', '성장', '자유', '여유', '도전', '용기', '평온', '균형', '꾸준함', '나다움', '감사', '몰입', '자립']
 
 /** Words offered for the eight area names. */
-export const AREA_NAMES = ['건강', '마음', '여행', '가족', '취미', '공부', '습관', '집', '연애', '자립', '노후', '봉사', '디지털', '일', '사람', '식탁', '배움', '나 자신', '돈', '나눔']
+export const AREA_NAMES = ['일', '건강', '사람', '식탁', '배움', '나 자신', '돈', '나눔', '마음', '여행', '가족', '취미', '공부', '습관', '집', '연애', '자립', '노후', '봉사', '디지털']
 
 /** Suggestions when the text contains one of these topics. */
 export const TOPIC_WORDS: Record<string, string[]> = {

@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { AREA_WORDS, NEXT_STEPS, TOPIC_WORDS } from './keywords'
 import { wrapText } from './layout'
-import { DEFAULT_AREAS, MAX_ACTION, emptyMandalart, filledCount, getCell, goalName, nextEmpty, normalize, setCell } from './model'
+import { MAX_ACTION, emptyMandalart, filledCount, getCell, goalName, nextEmpty, normalize, setCell } from './model'
 import { decode, encode, readFromHash, shareUrl } from './share'
+import { clearOldAreas } from './storage'
 import { suggest } from './suggest'
 import { josa, petName, slogan, summarize } from './summary'
 
 const at = (block: number, cell: number) => ({ block, cell })
+const AREAS = ['일', '건강', '사람', '식탁', '배움', '나 자신', '돈', '나눔']
+const named = () => ({ ...emptyMandalart(), subGoals: [...AREAS] })
 
 describe('model', () => {
-  it('starts with the eight areas and 사랑, which can be changed', () => {
+  it('starts with 사랑 alone, which can be changed', () => {
     const m = emptyMandalart()
-    expect(m.subGoals).toEqual(DEFAULT_AREAS)
+    expect(m.subGoals).toEqual(Array(8).fill(''))
     expect(getCell(m, at(4, 4))).toBe('사랑')
     expect(getCell(setCell(m, at(4, 4), '행복'), at(4, 4))).toBe('행복')
     expect(goalName(setCell(m, at(4, 4), ' '))).toBe('사랑')
@@ -40,10 +43,25 @@ describe('model', () => {
     expect(nextEmpty(m, at(0, 0))).toBeNull()
   })
 
+  it('moves on to the next empty area name', () => {
+    const m = setCell(emptyMandalart(), at(4, 1), '건강')
+    expect(nextEmpty(m, at(4, 0))).toEqual(at(4, 2))
+    expect(nextEmpty(named(), at(4, 0))).toBeNull()
+    expect(nextEmpty(m, at(4, 4))).toBeNull()
+  })
+
+  it('drops the old starting areas only from a board nobody wrote on', () => {
+    expect(clearOldAreas(named())).toEqual(emptyMandalart())
+    const used = setCell(named(), at(0, 0), '야근 줄이기')
+    expect(clearOldAreas(used)).toBe(used)
+    const renamed = setCell(named(), at(4, 0), '여행')
+    expect(clearOldAreas(renamed)).toBe(renamed)
+  })
+
   it('normalizes broken data', () => {
     expect(normalize(null)).toEqual(emptyMandalart())
     const m = normalize({ subGoals: [1], actions: [['a'.repeat(99), 3]] })
-    expect(m.subGoals[0]).toBe('일')
+    expect(m.subGoals[0]).toBe('')
     expect(m.actions[0][0]).toHaveLength(MAX_ACTION)
     expect(m.actions[0][1]).toBe('')
   })
@@ -66,7 +84,7 @@ describe('share', () => {
 
 describe('suggest', () => {
   it('offers area words for an empty cell, without words already used in the block', () => {
-    const m = emptyMandalart()
+    const m = named()
     expect(suggest(m, at(3, 8)).slice(0, 3)).toEqual(['도시락 주 3회 싸기', '홈 베이킹 쿠키 굽기', '손님 초대 코스 요리'])
     expect(suggest(setCell(m, at(3, 0), '도시락 주 3회 싸기'), at(3, 8))[0]).toBe('홈 베이킹 쿠키 굽기')
   })
@@ -81,13 +99,14 @@ describe('suggest', () => {
   it('offers names for the goal and the areas', () => {
     expect(suggest(emptyMandalart(), at(4, 4))[0]).toBe('행복')
     expect(suggest(setCell(emptyMandalart(), at(4, 4), ''), at(4, 4))[0]).toBe('사랑')
-    expect(suggest(emptyMandalart(), at(4, 0))).not.toContain('건강')
+    expect(suggest(emptyMandalart(), at(4, 0)).slice(0, 8)).toEqual(AREAS)
+    expect(suggest(setCell(emptyMandalart(), at(4, 1), '건강'), at(4, 0))).not.toContain('건강')
   })
 
   it('only holds words that fit in a cell', () => {
     for (const map of [AREA_WORDS, TOPIC_WORDS, NEXT_STEPS])
       for (const w of Object.values(map).flat()) expect(w.length, w).toBeLessThanOrEqual(MAX_ACTION)
-    expect(Object.keys(AREA_WORDS)).toEqual(DEFAULT_AREAS)
+    expect(Object.keys(AREA_WORDS)).toEqual(AREAS)
   })
 })
 
@@ -108,14 +127,16 @@ describe('summary', () => {
   })
 
   it('lists only the areas that have a routine', () => {
-    let m = emptyMandalart()
+    let m = setCell(named(), at(4, 8), '')
     expect(summarize(m)).toEqual([])
     m = setCell(m, at(0, 2), '야근 줄이기')
     m = setCell(m, at(0, 5), '포트폴리오 정리')
     m = setCell(m, at(3, 0), ' 냉장고 파먹기 ')
+    m = setCell(m, at(8, 0), '헌혈하기')
     expect(summarize(m)).toEqual([
       { area: '일', first: '야근 줄이기', more: 1 },
       { area: '식탁', first: '냉장고 파먹기', more: 0 },
+      { area: '영역 8', first: '헌혈하기', more: 0 },
     ])
   })
 })

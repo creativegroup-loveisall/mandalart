@@ -1,6 +1,6 @@
 import { memo, type CSSProperties, type KeyboardEvent } from 'react'
 import { cellId, cellOrigin, textStyle } from '../mandalart/layout'
-import { DEFAULT_AREAS, MAX_ACTION, MAX_AREA, cellKind, ringIndex, type CellRef } from '../mandalart/model'
+import { MAX_ACTION, MAX_AREA, cellKind, ringIndex, type CellRef } from '../mandalart/model'
 
 
 interface Props {
@@ -32,7 +32,7 @@ function CellImpl({ block, cell, value, readOnly, onChange, onEnter }: Props) {
 
   const area = kind === 'subgoal' ? ringIndex(cell) : ringIndex(block)
   const label =
-    kind === 'goal' ? '가운데 목표' : kind === 'action' ? `${DEFAULT_AREAS[area]} 블록 루틴 ${ringIndex(cell) + 1}` : `영역 이름 ${area + 1}`
+    kind === 'goal' ? '가운데 목표' : kind === 'action' ? `영역 ${area + 1} 루틴 ${ringIndex(cell) + 1}` : `영역 이름 ${area + 1}`
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     // Enter while composing Hangul only commits the syllable.
     if (e.key === 'Enter' && !e.nativeEvent.isComposing) {

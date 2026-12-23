@@ -30,7 +30,7 @@ export function summarize(m: Mandalart): AreaSummary[] {
   return m.actions.flatMap((row, i) => {
     const routines = row.map((a) => a.trim()).filter(Boolean)
     return routines.length
-      ? [{ area: m.subGoals[i].trim() || '루틴', first: routines[0], more: routines.length - 1 }]
+      ? [{ area: m.subGoals[i].trim() || `영역 ${i + 1}`, first: routines[0], more: routines.length - 1 }]
       : []
   })
 }
