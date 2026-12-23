@@ -21,8 +21,11 @@ export class Player {
     this.url = url
   }
 
-  /** Must be called straight from a tap the first time, or the browser keeps it silent. */
-  async play() {
+  /**
+   * Resolves once sound is running, with whether it is still wanted by then. Where the
+   * browser blocks autoplay, that is only after a call made straight from a tap or a key.
+   */
+  async play(): Promise<boolean> {
     this.playing = true
     clearTimeout(this.stopTimer)
     this.context ??= new AudioContext()
@@ -33,6 +36,7 @@ export class Player {
     })
     await Promise.all([resumed, this.loading])
     if (this.playing) this.fade(VOLUME, FADE_IN)
+    return this.playing
   }
 
   /** Fades out and holds the place, so the next play() goes on from there. */
