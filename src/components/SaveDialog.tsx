@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Mandalart } from '../mandalart/model'
 import { FORMATS, renderPoster } from '../mandalart/poster'
 import { Dialog } from './Dialog'
+import { InstagramLink } from './InstagramLink'
 
 interface Props {
   data: Mandalart
@@ -77,6 +78,7 @@ export function SaveDialog({ data, onClose }: Props) {
         <a className="button" href={url} download={format.file} aria-disabled={!url}>
           저장하기
         </a>
+        <InstagramLink />
       </div>
     </Dialog>
   )
