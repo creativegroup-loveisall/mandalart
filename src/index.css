@@ -641,14 +641,6 @@ textarea.cell__text {
   top: calc(var(--u) * 437);
   width: calc(var(--u) * 307);
 }
-/* The Instagram link stands between the save button and the count. */
-.side .button--icon {
-  left: calc(var(--u) * 227);
-}
-.button--icon + .side__progress {
-  left: calc(var(--u) * 312);
-  width: calc(var(--u) * 241);
-}
 .ticks {
   display: flex;
   justify-content: space-between;
@@ -681,9 +673,6 @@ textarea.cell__text {
   letter-spacing: 0.05em;
   text-decoration: none;
   white-space: nowrap;
-}
-a.button--icon {
-  width: calc(var(--u) * 60);
 }
 .button--icon svg {
   width: 50%;

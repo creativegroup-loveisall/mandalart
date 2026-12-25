@@ -9,7 +9,6 @@ import titleArt from './assets/art/title.svg'
 import { Board } from './components/Board'
 import { Dialog } from './components/Dialog'
 import { Progress } from './components/Progress'
-import { InstagramLink } from './components/InstagramLink'
 import { MusicButton } from './components/MusicButton'
 import { SaveDialog } from './components/SaveDialog'
 import { LOVE, TOTAL, emptyMandalart, filledCount, goalName, type Mandalart } from './mandalart/model'
@@ -153,12 +152,9 @@ export default function App() {
             나도 만들어 보기
           </button>
         ) : showSummary ? (
-          <>
-            <button type="button" className="button" onClick={() => setPopup({ kind: 'image' })}>
-              이미지로 저장
-            </button>
-            <InstagramLink />
-          </>
+          <button type="button" className="button" onClick={() => setPopup({ kind: 'image' })}>
+            이미지로 저장
+          </button>
         ) : (
           <button type="button" className="button" onClick={() => setView('summary')}>
             확인 · 요약 보기
